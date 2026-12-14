@@ -1,0 +1,46 @@
+<footer>
+	<div class="footer-content">
+		<p><strong>La Cava Cuencana</strong><br />Cuenca, Ecuador</p>
+		<p>Solo para mayores de 18 años.<br />Disfruta con responsabilidad.</p>
+	</div>
+</footer>
+
+<style>
+	footer {
+		padding: 24px 20px;
+		background: #f0eee4;
+		color: #687064;
+		font-size: 13px;
+	}
+
+	.footer-content {
+		width: min(960px, 100%);
+		display: flex;
+		justify-content: space-between;
+		gap: 20px;
+		margin: 0 auto;
+	}
+
+	footer p {
+		margin: 0;
+		line-height: 1.7;
+	}
+
+	strong {
+		color: #29362d;
+	}
+
+	footer p:last-child {
+		text-align: right;
+	}
+
+	@media (max-width: 480px) {
+		.footer-content {
+			flex-direction: column;
+		}
+
+		footer p:last-child {
+			text-align: left;
+		}
+	}
+</style>

@@ -1,12 +1,20 @@
+---
+const {
+	title = 'La Cava Cuencana | Buenos momentos, bien servidos',
+	description = 'La Cava Cuencana: una selección de vinos, licores y bebidas para compartir en Cuenca, Ecuador.',
+} = Astro.props;
+---
+
 <!doctype html>
-<html lang="en">
+<html lang="es">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<meta name="description" content={description} />
+		<title>{title}</title>
 	</head>
 	<body>
 		<slot />
@@ -14,10 +22,20 @@
 </html>
 
 <style>
-	html,
-	body {
+	:global(*) {
+		box-sizing: border-box;
+	}
+
+	:global(html),
+	:global(body) {
 		margin: 0;
 		width: 100%;
-		height: 100%;
+		min-height: 100%;
+	}
+
+	:global(body) {
+		background: #fbfaf7;
+		color: #29362d;
+		font-family: Arial, Helvetica, sans-serif;
 	}
 </style>

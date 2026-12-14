@@ -1,0 +1,94 @@
+---
+const currentPath = Astro.url.pathname;
+---
+
+<header class="navbar">
+	<a class="brand" href="/"><span class="brand-mark">C</span>La Cava Cuencana</a>
+	<nav aria-label="Navegación principal">
+		<a href="/" aria-current={currentPath === '/' ? 'page' : undefined}>Inicio</a>
+		<a href="/productos" aria-current={currentPath === '/productos' ? 'page' : undefined}>Productos</a>
+		<a
+			class="contact-link"
+			href="/contacto"
+			aria-current={currentPath === '/contacto' ? 'page' : undefined}>Contacto</a
+		>
+	</nav>
+</header>
+
+<style>
+	.navbar {
+		width: min(960px, calc(100% - 40px));
+		min-height: 72px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		margin: 0 auto;
+		padding: 14px 0;
+		border-bottom: 1px solid #e5e5e5;
+	}
+
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 9px;
+		color: #29362d;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 17px;
+		text-decoration: none;
+	}
+
+	.brand-mark {
+		width: 30px;
+		height: 30px;
+		display: grid;
+		place-items: center;
+		border: 1px solid #a45b3c;
+		border-radius: 50%;
+		color: #a45b3c;
+		font-size: 16px;
+	}
+
+	nav {
+		display: flex;
+		gap: 18px;
+	}
+
+	nav a {
+		color: #62685e;
+		font-size: 14px;
+		text-decoration: none;
+	}
+
+	nav a:hover {
+		color: #a45b3c;
+	}
+
+	nav a[aria-current='page'] {
+		color: #315b3d;
+		font-weight: 700;
+	}
+
+	nav .contact-link {
+		padding: 9px 13px;
+		border: 1px solid #d9d8ce;
+		border-radius: 4px;
+		color: #315b3d;
+	}
+
+	@media (max-width: 480px) {
+		.navbar {
+			align-items: flex-start;
+			flex-direction: column;
+			padding: 12px 0;
+		}
+
+		nav {
+			gap: 14px;
+		}
+
+		nav a {
+			font-size: 13px;
+		}
+	}
+</style>

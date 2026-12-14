@@ -1,11 +1,333 @@
 ---
-import Welcome from '../components/Welcome.astro';
+import Footer from '../components/Footer.astro';
+import Navbar from '../components/Navbar.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import { products } from '../data/products';
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Inicio | La Cava Cuencana">
+	<Navbar />
+
+	<main>
+		<section class="welcome" id="inicio">
+			<div class="welcome-copy">
+				<p class="eyebrow"><span></span> UNA TIENDA LOCAL EN CUENCA</p>
+				<h1>Un buen brindis<br />siempre <em>se comparte.</em></h1>
+				<p class="intro">Vinos, licores y bebidas para disfrutar con amigos y familia.</p>
+				<a class="button" href="/productos">Ver productos <span aria-hidden="true">→</span></a>
+			</div>
+			<div class="welcome-card" aria-label="Selección de bebidas">
+				<span class="welcome-emoji" aria-hidden="true">🍷</span>
+				<p>Buenos momentos,<br /><strong>bien servidos.</strong></p>
+			</div>
+		</section>
+
+		<section class="products" id="productos">
+			<div class="section-title">
+				<div>
+					<p class="eyebrow">ESCOGE TU FAVORITO</p>
+					<h2>Nuestros productos</h2>
+				</div>
+				<p class="section-intro">Una pequeña selección para empezar.</p>
+			</div>
+			<div class="product-list">
+				{products.slice(0, 3).map((product, index) => (
+					<article class="product">
+						<div class={`product-art product-art-${index + 1}`}>
+							<span class="product-emoji" aria-hidden="true">{product.emoji}</span>
+						</div>
+						<div class="product-info">
+							<h3>{product.name}</h3>
+							<div class="product-bottom">
+								<p>{product.price}</p>
+								<a href="/contacto">Consultar <span aria-hidden="true">↗</span></a>
+							</div>
+						</div>
+					</article>
+				))}
+			</div>
+			<p class="note">Precios y disponibilidad sujetos a confirmación.</p>
+		</section>
+	</main>
+
+	<Footer />
 </Layout>
+
+<style>
+	:global(*) {
+		box-sizing: border-box;
+	}
+
+	:global(body) {
+		margin: 0;
+		background: #fbfaf7;
+		color: #29362d;
+		font-family: Arial, Helvetica, sans-serif;
+	}
+
+	main {
+		width: min(960px, calc(100% - 40px));
+		margin: 0 auto;
+	}
+
+	.welcome {
+		min-height: 340px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 30px;
+		margin: 42px 0 56px;
+		padding: 42px 54px;
+		border-radius: 8px;
+		background: #f0eee4;
+	}
+
+	h1 {
+		margin: 0 0 16px;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: clamp(36px, 5vw, 54px);
+		font-weight: 400;
+		letter-spacing: -0.04em;
+		line-height: 1.05;
+	}
+
+	h1 em {
+		color: #a45b3c;
+		font-weight: 400;
+	}
+
+	.eyebrow {
+		margin: 0 0 14px;
+		color: #78806e;
+		font-size: 10px;
+		font-weight: 700;
+		letter-spacing: 0.13em;
+	}
+
+	.welcome .eyebrow {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.eyebrow span {
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+		background: #a45b3c;
+	}
+
+	.intro {
+		max-width: 390px;
+		margin: 0 0 22px;
+		color: #687064;
+		font-size: 15px;
+		line-height: 1.6;
+	}
+
+	.button {
+		display: inline-flex;
+		align-items: center;
+		gap: 15px;
+		padding: 12px 16px;
+		border-radius: 4px;
+		background: #315b3d;
+		color: #fff;
+		font-size: 14px;
+		text-decoration: none;
+	}
+
+	.button:hover {
+		background: #254a31;
+	}
+
+	.welcome-card {
+		width: 205px;
+		height: 205px;
+		flex: 0 0 auto;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-direction: column;
+		border: 1px solid rgba(255, 255, 255, 0.8);
+		border-radius: 50%;
+		background: #e2dfd1;
+		text-align: center;
+	}
+
+	.welcome-emoji {
+		margin-bottom: 8px;
+		font-size: 54px;
+	}
+
+	.welcome-card p {
+		margin: 0;
+		color: #687064;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 15px;
+		line-height: 1.35;
+	}
+
+	.welcome-card strong {
+		color: #29362d;
+	}
+
+	.products {
+		padding: 0 0 60px;
+	}
+
+	.section-title {
+		display: flex;
+		align-items: end;
+		justify-content: space-between;
+		gap: 20px;
+		margin-bottom: 20px;
+	}
+
+	h2 {
+		margin: 0;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 30px;
+		font-weight: 400;
+	}
+
+	.section-intro {
+		margin: 0 0 3px;
+		color: #7d8278;
+		font-size: 13px;
+	}
+
+	.product-list {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 20px;
+	}
+
+	.product {
+		overflow: hidden;
+		border: 1px solid #e8e5dc;
+		border-radius: 7px;
+		background: #fff;
+	}
+
+	.product-art {
+		min-height: 150px;
+		display: grid;
+		place-items: center;
+	}
+
+	.product-art-1 {
+		background: #eee4de;
+	}
+
+	.product-art-2 {
+		background: #eee8d8;
+	}
+
+	.product-art-3 {
+		background: #e6ebdf;
+	}
+
+	.product-emoji {
+		font-size: 52px;
+		filter: drop-shadow(0 5px 5px rgba(30, 30, 20, 0.12));
+	}
+
+	.product-info {
+		padding: 16px;
+	}
+
+	h3 {
+		margin: 0 0 14px;
+		font-size: 18px;
+	}
+
+	.product-bottom {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding-top: 12px;
+		border-top: 1px solid #eee;
+	}
+
+	.product-bottom p {
+		margin: 0;
+		color: #315b3d;
+		font-weight: 700;
+	}
+
+	.product-bottom a {
+		color: #a45b3c;
+		font-size: 13px;
+		text-decoration: none;
+	}
+
+	.product-bottom a:hover {
+		text-decoration: underline;
+	}
+
+	.note {
+		margin: 14px 0 0;
+		color: #85897f;
+		font-size: 12px;
+		text-align: right;
+	}
+
+	@media (max-width: 560px) {
+		main {
+			width: calc(100% - 28px);
+		}
+
+		.welcome {
+			min-height: 0;
+			align-items: flex-start;
+			flex-direction: column;
+			margin: 24px 0 40px;
+			padding: 32px 24px;
+		}
+
+		.welcome-card {
+			width: 130px;
+			height: 130px;
+			align-self: center;
+		}
+
+		.welcome-emoji {
+			font-size: 38px;
+		}
+
+		.welcome-card p {
+			font-size: 12px;
+		}
+
+		.section-title {
+			align-items: flex-start;
+			flex-direction: column;
+			gap: 8px;
+		}
+
+		.product-list {
+			grid-template-columns: 1fr;
+			gap: 14px;
+		}
+
+		.product {
+			display: grid;
+			grid-template-columns: 110px 1fr;
+		}
+
+		.product-art {
+			min-height: 130px;
+		}
+
+		.product-info {
+			display: flex;
+			justify-content: center;
+			flex-direction: column;
+		}
+
+		h3 {
+			font-size: 16px;
+		}
+	}
+</style>

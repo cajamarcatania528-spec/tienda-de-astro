@@ -1,0 +1,139 @@
+---
+import Footer from '../components/Footer.astro';
+import Navbar from '../components/Navbar.astro';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Contacto | La Cava Cuencana">
+	<Navbar />
+
+	<main>
+		<section class="contact-card">
+			<p class="eyebrow">ESTAMOS EN CUENCA</p>
+			<h1>¿Buscas algo<br />para brindar?</h1>
+			<p class="intro">
+				La Cava Cuencana es una tienda local de vinos, licores y bebidas. Consulta en tienda
+				por productos y disponibilidad.
+			</p>
+			<div class="contact-detail">
+				<span class="icon" aria-hidden="true">⌖</span>
+				<div>
+					<strong>Ubicación</strong>
+					<p>Cuenca, Ecuador</p>
+				</div>
+			</div>
+			<a
+				class="map-link"
+				href="https://www.google.com/maps/search/?api=1&query=Cuenca%2C%20Ecuador"
+				target="_blank"
+				rel="noopener noreferrer"
+			>
+				Buscar en Google Maps <span aria-hidden="true">↗</span>
+			</a>
+			<a class="button" href="/productos">Ver productos <span aria-hidden="true">→</span></a>
+		</section>
+	</main>
+
+	<Footer />
+</Layout>
+
+<style>
+	main {
+		width: min(960px, calc(100% - 40px));
+		min-height: 440px;
+		display: grid;
+		place-items: center;
+		margin: 0 auto;
+		padding: 42px 0;
+	}
+
+	.contact-card {
+		width: min(620px, 100%);
+		padding: 42px;
+		border: 1px solid #e8e5dc;
+		border-radius: 8px;
+		background: #fff;
+	}
+
+	.eyebrow {
+		margin: 0 0 12px;
+		color: #a45b3c;
+		font-size: 11px;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+	}
+
+	h1 {
+		margin: 0 0 16px;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: clamp(36px, 6vw, 50px);
+		font-weight: 400;
+		line-height: 1.05;
+	}
+
+	.intro {
+		max-width: 480px;
+		margin: 0 0 24px;
+		color: #687064;
+		font-size: 15px;
+		line-height: 1.7;
+	}
+
+	.contact-detail {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		margin-bottom: 24px;
+		padding: 14px;
+		border-radius: 5px;
+		background: #f0eee4;
+	}
+
+	.icon {
+		color: #a45b3c;
+		font-size: 22px;
+	}
+
+	.contact-detail strong {
+		font-size: 13px;
+	}
+
+	.contact-detail p {
+		margin: 4px 0 0;
+		color: #687064;
+		font-size: 13px;
+	}
+
+	.map-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		margin: 0 16px 18px 0;
+		color: #315b3d;
+		font-size: 14px;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.button {
+		display: inline-flex;
+		align-items: center;
+		gap: 14px;
+		padding: 11px 15px;
+		border-radius: 4px;
+		background: #315b3d;
+		color: white;
+		font-size: 14px;
+		text-decoration: none;
+	}
+
+	.button:hover {
+		background: #254a31;
+	}
+
+	@media (max-width: 480px) {
+		.contact-card {
+			padding: 28px 22px;
+		}
+	}
+</style>

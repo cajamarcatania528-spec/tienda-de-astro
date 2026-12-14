@@ -1,0 +1,274 @@
+---
+import Footer from '../components/Footer.astro';
+import Navbar from '../components/Navbar.astro';
+import Layout from '../layouts/Layout.astro';
+import { products } from '../data/products';
+---
+
+<Layout title="Productos | La Cava Cuencana">
+	<Navbar />
+
+	<main>
+		<header class="page-heading">
+			<p class="eyebrow">LA CAVA CUENCANA</p>
+			<h1>Nuestros productos</h1>
+			<p>Encuentra algo rico para compartir. Consulta disponibilidad antes de comprar.</p>
+		</header>
+
+		<nav class="filters" aria-label="Filtrar productos por categoría">
+			<button class="filter-button" type="button" data-category="all" aria-pressed="true">
+				Todos
+			</button>
+			{[...new Set(products.map((product) => product.category))].map((category) => (
+				<button class="filter-button" type="button" data-category={category} aria-pressed="false">
+					{category}
+				</button>
+			))}
+		</nav>
+
+		<section class="product-list" aria-label="Lista de productos">
+			{products.map((product, index) => (
+				<article class="product" data-product-category={product.category}>
+					<div class={`product-art product-art-${(index % 3) + 1}`}>
+						<span class="category">{product.category}</span>
+						<span class="emoji" aria-hidden="true">{product.emoji}</span>
+					</div>
+					<div class="product-info">
+						<h2>{product.name}</h2>
+						<p class="description">{product.description}</p>
+						<div class="product-bottom">
+							<strong>{product.price}</strong>
+							<a href="/contacto">Consultar <span aria-hidden="true">↗</span></a>
+						</div>
+					</div>
+				</article>
+			))}
+		</section>
+		<p class="filter-status" role="status" aria-live="polite"></p>
+
+		<p class="note">Precios referenciales. Pueden cambiar según disponibilidad.</p>
+	</main>
+
+	<Footer />
+</Layout>
+
+<script>
+	const filterButtons = document.querySelectorAll<HTMLButtonElement>('.filter-button');
+	const productCards = document.querySelectorAll<HTMLElement>('.product');
+	const filterStatus = document.querySelector<HTMLElement>('.filter-status');
+
+	filterButtons.forEach((button) => {
+		button.addEventListener('click', () => {
+			const category = button.dataset.category;
+			let visibleProducts = 0;
+
+			filterButtons.forEach((filterButton) => {
+				filterButton.setAttribute(
+					'aria-pressed',
+					String(filterButton === button),
+				);
+			});
+
+			productCards.forEach((card) => {
+				const isVisible = category === 'all' || card.dataset.productCategory === category;
+				card.hidden = !isVisible;
+				if (isVisible) visibleProducts += 1;
+			});
+
+			if (filterStatus) {
+				filterStatus.textContent =
+					visibleProducts === 1
+						? '1 producto disponible en esta categoría.'
+						: `${visibleProducts} productos disponibles en esta categoría.`;
+			}
+		});
+	});
+</script>
+
+<style>
+	main {
+		width: min(960px, calc(100% - 40px));
+		margin: 0 auto;
+		padding-bottom: 60px;
+	}
+
+	.page-heading {
+		padding: 48px 0 28px;
+	}
+
+	.eyebrow {
+		margin: 0 0 10px;
+		color: #a45b3c;
+		font-size: 11px;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+	}
+
+	h1 {
+		margin: 0 0 10px;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: clamp(32px, 5vw, 44px);
+		font-weight: 400;
+	}
+
+	.page-heading > p:last-child {
+		margin: 0;
+		color: #687064;
+		font-size: 14px;
+		line-height: 1.6;
+	}
+
+	.filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin: 0 0 20px;
+	}
+
+	.filter-button {
+		padding: 8px 12px;
+		border: 1px solid #d9d8ce;
+		border-radius: 20px;
+		background: transparent;
+		color: #62685e;
+		cursor: pointer;
+		font: inherit;
+		font-size: 13px;
+	}
+
+	.filter-button:hover,
+	.filter-button[aria-pressed='true'] {
+		border-color: #315b3d;
+		background: #315b3d;
+		color: #fff;
+	}
+
+	.product-list {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 18px;
+	}
+
+	.product[hidden] {
+		display: none;
+	}
+
+	.filter-status {
+		min-height: 1.2em;
+		margin: 12px 0 0;
+		color: #687064;
+		font-size: 13px;
+	}
+
+	.product {
+		overflow: hidden;
+		border: 1px solid #e8e5dc;
+		border-radius: 7px;
+		background: #fff;
+	}
+
+	.product-art {
+		position: relative;
+		min-height: 170px;
+		display: grid;
+		place-items: center;
+	}
+
+	.product-art-1 {
+		background: #eee4de;
+	}
+
+	.product-art-2 {
+		background: #eee8d8;
+	}
+
+	.product-art-3 {
+		background: #e6ebdf;
+	}
+
+	.category {
+		position: absolute;
+		top: 12px;
+		left: 12px;
+		padding: 5px 8px;
+		border-radius: 20px;
+		background: rgba(255, 255, 255, 0.75);
+		color: #566052;
+		font-size: 11px;
+	}
+
+	.emoji {
+		font-size: 54px;
+		filter: drop-shadow(0 5px 5px rgba(30, 30, 20, 0.12));
+	}
+
+	.product-info {
+		padding: 16px;
+	}
+
+	h2 {
+		margin: 0 0 8px;
+		font-size: 18px;
+	}
+
+	.description {
+		min-height: 38px;
+		margin: 0 0 14px;
+		color: #74796f;
+		font-size: 13px;
+		line-height: 1.5;
+	}
+
+	.product-bottom {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding-top: 12px;
+		border-top: 1px solid #eee;
+	}
+
+	.product-bottom strong {
+		color: #315b3d;
+	}
+
+	.product-bottom a {
+		color: #a45b3c;
+		font-size: 13px;
+		text-decoration: none;
+	}
+
+	.note {
+		margin: 14px 0 0;
+		color: #85897f;
+		font-size: 12px;
+		text-align: right;
+	}
+
+	@media (max-width: 700px) {
+		.product-list {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 480px) {
+		.product-list {
+			grid-template-columns: 1fr;
+		}
+
+		.product {
+			display: grid;
+			grid-template-columns: 120px 1fr;
+		}
+
+		.product-art {
+			min-height: 145px;
+		}
+
+		.product-info {
+			display: flex;
+			justify-content: center;
+			flex-direction: column;
+			padding: 12px;
+		}
+	}
+</style>
